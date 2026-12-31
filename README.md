@@ -8,6 +8,14 @@
 **Source repository:** https://github.com/shaswatrajgupta17-del/NagrikLens-AI  
 **Current release:** v45
 
+## Application Preview
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/bc8174fc-41ca-451c-85e0-9cb9f1d9e33c" alt="NagrikLens AI civic services and staff workspace dashboard" width="100%">
+</p>
+
+* NagrikLens AI dashboard showing the citizen services navigation, staff workspace, civic overview, operational metrics, neighbourhood reports, and Pune ward directory.
+
 ## 1. Project overview
 
 NagrikLens AI is an independent civic-tech prototype designed to help residents document local civic problems and help authorised municipal teams organise, prioritise, assign, inspect, and track service requests. It brings citizen reporting, geographic context, operational workflows, and explainable decision-support into one platform.
