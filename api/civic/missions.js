@@ -6,12 +6,13 @@ export default async function(req,res){
  try{
   if(req.method==='GET'){
    const user=await requireUser(req,res);if(!user)return;
-   const [m,p,b]=await Promise.all([
+   const [m,p,b,s]=await Promise.all([
     db.query('SELECT mp.mission_id,mp.status AS participation_status,mp.accepted_at,m.title,m.category,m.ward_name,m.neighbourhood_name,m.status AS mission_status,m.priority_score,m.mission_type FROM mission_participants mp JOIN missions m ON m.id=mp.mission_id WHERE mp.user_id=$1 ORDER BY mp.accepted_at DESC',[user.id]),
     db.query('SELECT COALESCE(sum(points),0)::int AS total_points FROM points_ledger WHERE user_id=$1',[user.id]),
-    db.query('SELECT badge_code,badge_name,awarded_for,awarded_at FROM user_badges WHERE user_id=$1 ORDER BY awarded_at DESC',[user.id])
+    db.query('SELECT badge_code,badge_name,awarded_for,awarded_at FROM user_badges WHERE user_id=$1 ORDER BY awarded_at DESC',[user.id]),
+    db.query('SELECT mission_id,outcome,note,review_status,submitted_at,reviewed_at FROM mission_submissions WHERE user_id=$1 ORDER BY submitted_at DESC',[user.id])
    ]);
-   return res.json({ok:true,participations:m.rows,points:p.rows[0].total_points,badges:b.rows});
+   return res.json({ok:true,participations:m.rows,points:p.rows[0].total_points,badges:b.rows,submissions:s.rows});
   }
   const user=await requireUser(req,res);if(!user)return;
   const b=req.body||{},id=Number(b.mission_id),action=String(b.action||'');
