@@ -1,7 +1,7 @@
 # NagrikLens AI
 
 **Live application:** https://nagriklens-ai.hatchable.site  
-**Hatchable release:** v33 · 31 December 2026
+**Hatchable release:** v34 · 31 December 2026
 
 NagrikLens AI is an independent Pune-focused civic-intelligence prototype. It helps residents record local issues, gives municipal teams a permission-scoped workflow to manage requests, and surfaces evidence-backed locations that may deserve field inspection.
 

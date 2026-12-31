@@ -53,7 +53,7 @@ export default async function(req,res){
   }
   if(action==='integration'){
    const provider=String(b.provider||'').trim().toLowerCase(),status=String(b.status||'not_connected');
-   if(!['email','whatsapp','helpline','pmc_api','geocoding'].includes(provider)||!['not_connected','configuration_required','configured_unverified','connected','error'].includes(status))return res.status(400).json({ok:false,error:'Invalid integration provider or status.'});
+   if(!['email','whatsapp','helpline','pmc_api','geocoding'].includes(provider)||!['not_connected','configuration_required','configured_unverified','error'].includes(status))return res.status(400).json({ok:false,error:status==='connected'?'A provider can be marked connected only after a real credential and end-to-end verification. Use configured_unverified until tested.':'Invalid integration provider or status.'});
    const config={};for(const k of ['account_label','sender_label','endpoint_label','notes'])if(b[k])config[k]=String(b[k]).slice(0,200);
    const {rows}=await db.query(`INSERT INTO integration_registry(provider,status,public_config,last_checked_at) VALUES($1,$2,$3::jsonb,now())
     ON CONFLICT(provider) DO UPDATE SET status=EXCLUDED.status,public_config=EXCLUDED.public_config,last_checked_at=now(),updated_at=now() RETURNING provider,status,public_config,last_checked_at`,[provider,status,JSON.stringify(config)]);
