@@ -7,7 +7,8 @@
 <title>Sign in · NagrikLens AI</title>
 <link rel="stylesheet" href="/theme.css">
 <style>
-:root{color-scheme:light}
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+:root{color-scheme:dark}
 *{box-sizing:border-box}
 body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px;background:#f4f7f5;color:#152a25;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 .shell{width:min(100%,440px)}
@@ -30,6 +31,28 @@ button.alt:hover{background:#e3eee7}
 .privacy{margin:16px 8px 0;text-align:center;color:#78877f;font-size:12px;line-height:1.55}
 [hidden]{display:none!important}
 @media(max-width:480px){.card{padding:25px 21px}h1{font-size:25px}}
+
+/* NagrikLens Kinetic Civic sign-in */
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+:root{color-scheme:dark}
+body{background:#0a0a0a!important;color:#fff!important;font-family:Inter,Arial,sans-serif!important;padding:28px!important}
+.shell{width:min(100%,500px)!important}
+.brand{font:900 25px 'Archivo Black',sans-serif!important;letter-spacing:-.04em!important;text-transform:uppercase!important;color:#fff!important;margin-bottom:25px!important}
+.brand-mark{width:46px!important;height:46px!important;border-radius:3px!important;background:#ff4d00!important;color:#050505!important;font:900 25px 'Archivo Black',sans-serif!important}
+.card{background:#101317!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:4px!important;padding:clamp(24px,5vw,38px)!important;box-shadow:none!important}
+.kicker{font:700 11px 'Space Mono',monospace!important;letter-spacing:.14em!important;color:#ff7540!important}
+h1{font:900 clamp(30px,6vw,42px)/1 'Archivo Black',sans-serif!important;letter-spacing:-.045em!important;text-transform:uppercase!important;color:#fff!important}
+.sub{font-size:16px!important;line-height:1.65!important;color:#c3c3c3!important}
+label{font-size:15px!important;color:#eee!important}
+input{height:52px!important;border:1px solid #555!important;border-radius:3px!important;background:#090b0d!important;color:#fff!important;font-size:17px!important;padding:0 15px!important}
+input:focus{outline:2px solid #ff4d00!important;outline-offset:2px!important;border-color:#ff4d00!important}
+button{height:52px!important;border:2px solid #ff4d00!important;border-radius:3px!important;background:#ff4d00!important;color:#050505!important;font-size:16px!important;font-weight:800!important;transition:transform .2s,background .2s!important}
+button:hover{background:#ff6a2a!important;transform:translateY(-2px)!important}
+button.alt{background:transparent!important;color:#fff!important;border-color:#777!important}
+button.alt:hover{border-color:#ff4d00!important;color:#ff9a70!important}
+.msg{font-size:14px!important;color:#c7c7c7!important}
+.msg.err{color:#ff8a7d!important}
+.privacy{font-size:13px!important;color:#aaa!important;line-height:1.65!important}
 </style>
 </head>
 <body>

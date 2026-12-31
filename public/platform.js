@@ -15,7 +15,7 @@ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.go)));
 $('menuToggle').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
 $('themeToggle').addEventListener('click',()=>{const on=document.body.classList.toggle('dark');localStorage.setItem('nagriklens-platform-theme',on?'dark':'light')});
-if(localStorage.getItem('nagriklens-platform-theme')==='dark')document.body.classList.add('dark');
+const savedTheme=localStorage.getItem('nagriklens-platform-theme');if(savedTheme!=='light')document.body.classList.add('dark');
 $('closeDialog').addEventListener('click',closeDialog);
 $('issueDialog').addEventListener('click',e=>{if(e.target===$('issueDialog'))closeDialog()});
 function openDialog(html){$('dialogContent').innerHTML=html;$('issueDialog').hidden=false}
