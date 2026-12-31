@@ -1,0 +1,1 @@
+ALTER TABLE reports ADD COLUMN IF NOT EXISTS channel TEXT NOT NULL DEFAULT 'Sahaaya app';
