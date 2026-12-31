@@ -21,7 +21,7 @@ export default async function(req,res){
     db.query('SELECT provider,status,public_config,last_checked_at,updated_at FROM integration_registry ORDER BY provider'),
     db.query('SELECT * FROM app_categories ORDER BY sort_order,name,subcategory'),
     db.query("SELECT id,report_id,comment,created_at FROM public_comments WHERE moderation_status='pending' ORDER BY created_at ASC LIMIT 100"),
-    db.query("SELECT ms.id,ms.mission_id,ms.user_id,ms.outcome,ms.note,ms.submitted_at,m.title,m.ward_name,m.neighbourhood_name FROM mission_submissions ms JOIN missions m ON m.id=ms.mission_id WHERE ms.review_status='pending' ORDER BY ms.submitted_at ASC LIMIT 100")
+    db.query("SELECT ms.id,ms.mission_id,ms.user_id,ms.outcome,ms.note,ms.review_note,ms.submitted_at,m.title,m.ward_name,m.neighbourhood_name FROM mission_submissions ms JOIN missions m ON m.id=ms.mission_id WHERE ms.review_status='pending' ORDER BY ms.submitted_at ASC LIMIT 100")
    ]);
    return res.json({ok:true,users:users.rows,departments:depts.rows,staff:staff.rows,assignment_rules:rules.rows,sla_policies:policies.rows,representatives:reps.rows,integrations:integrations.rows,categories:categories.rows,pending_comments:pending.rows,pending_missions:pendingMissions.rows});
   }

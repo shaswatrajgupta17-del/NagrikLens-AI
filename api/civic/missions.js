@@ -10,7 +10,7 @@ export default async function(req,res){
     db.query('SELECT mp.mission_id,mp.status AS participation_status,mp.accepted_at,m.title,m.category,m.ward_name,m.neighbourhood_name,m.status AS mission_status,m.priority_score,m.mission_type FROM mission_participants mp JOIN missions m ON m.id=mp.mission_id WHERE mp.user_id=$1 ORDER BY mp.accepted_at DESC',[user.id]),
     db.query('SELECT COALESCE(sum(points),0)::int AS total_points FROM points_ledger WHERE user_id=$1',[user.id]),
     db.query('SELECT badge_code,badge_name,awarded_for,awarded_at FROM user_badges WHERE user_id=$1 ORDER BY awarded_at DESC',[user.id]),
-    db.query('SELECT mission_id,outcome,note,review_status,submitted_at,reviewed_at FROM mission_submissions WHERE user_id=$1 ORDER BY submitted_at DESC',[user.id])
+    db.query('SELECT mission_id,outcome,note,review_status,review_note,submitted_at,reviewed_at FROM mission_submissions WHERE user_id=$1 ORDER BY submitted_at DESC',[user.id])
    ]);
    return res.json({ok:true,participations:m.rows,points:p.rows[0].total_points,badges:b.rows,submissions:s.rows});
   }
@@ -41,21 +41,22 @@ export default async function(req,res){
     const ext=mime==='image/jpeg'?'jpg':mime.split('/')[1];key='missions/'+id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,10)+'.'+ext;
     await storage.put(key,bytes,mime);
    }
-   const {rows}=await db.query('INSERT INTO mission_submissions(mission_id,user_id,outcome,note,storage_key) VALUES($1,$2,$3,$4,$5) ON CONFLICT(mission_id,user_id) DO NOTHING RETURNING id,mission_id,outcome,note,review_status,submitted_at',[id,user.id,outcome,note,key]);
+   const {rows}=await db.query('INSERT INTO mission_submissions(mission_id,user_id,outcome,note,storage_key) VALUES($1,$2,$3,$4,$5) ON CONFLICT(mission_id,user_id) DO UPDATE SET outcome=EXCLUDED.outcome,note=EXCLUDED.note,storage_key=EXCLUDED.storage_key,review_status=\'pending\',review_note=\'\',reviewed_by=NULL,reviewed_at=NULL,submitted_at=now() WHERE mission_submissions.review_status=\'needs_changes\' RETURNING id,mission_id,outcome,note,review_status,submitted_at',[id,user.id,outcome,note,key]);
    if(!rows.length)return res.status(409).json({ok:false,error:'You have already submitted this mission. Contact a supervisor if a correction is required.'});
    await audit(user.id,'submit_wardquest_evidence','mission_submission',rows[0].id,{mission_id:id,has_photo:!!key});
    return res.status(201).json({ok:true,submission:rows[0],message:'Submission sent for authorised review.'});
   }
   if(action==='review'){
    const ctx=await requireStaff(req,res,['municipal_admin','department_head','ward_officer','supervisor']);if(!ctx)return;
-   const sid=Number(b.submission_id),decision=String(b.decision||'');
+   const sid=Number(b.submission_id),decision=String(b.decision||''),reviewNote=String(b.review_note||'').trim().slice(0,1000);
+   if(['rejected','needs_changes'].includes(decision)&&reviewNote.length<8)return res.status(400).json({ok:false,error:'Provide at least 8 characters explaining the review decision.'});
    if(!Number.isInteger(sid)||!['approved','rejected','needs_changes'].includes(decision))return res.status(400).json({ok:false,error:'Select a submission and valid decision.'});
    const {rows:s}=await db.query('SELECT ms.*,m.ward_name,m.id AS mid FROM mission_submissions ms JOIN missions m ON m.id=ms.mission_id WHERE ms.id=$1',[sid]);
    if(!s.length)return res.status(404).json({ok:false,error:'Submission not found.'});
    const row=s[0],{user:reviewer,roles}=ctx;
    const {rows:ward}=await db.query('SELECT id FROM wards WHERE name=$1 LIMIT 1',[row.ward_name]);
    if(!ward.length||!roles.some(r=>r.role==='municipal_admin'||(r.ward_id&&Number(r.ward_id)===Number(ward[0].id))))return res.status(403).json({ok:false,error:'Submission is outside your review scope.'});
-   const {rows:updated}=await db.query('UPDATE mission_submissions SET review_status=$1,reviewed_by=$2,reviewed_at=now() WHERE id=$3 AND review_status=\'pending\' RETURNING id',[decision,reviewer.id,sid]);
+   const {rows:updated}=await db.query('UPDATE mission_submissions SET review_status=$1,review_note=$2,reviewed_by=$3,reviewed_at=now() WHERE id=$4 AND review_status=\'pending\' RETURNING id',[decision,reviewNote,reviewer.id,sid]);
    if(!updated.length)return res.status(409).json({ok:false,error:'This submission has already been reviewed.'});
    if(decision==='approved'){
     const points=row.outcome==='confirmed'?10:row.outcome==='revisit'?2:0;
