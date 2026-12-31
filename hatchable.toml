@@ -1,3 +1,4 @@
 [ai]
 required = true
-description = "AI vision analysis of citizen-uploaded civic issue photos for issue category suggestions."
+pin = "openai"
+description = "OpenAI key for AI vision analysis of citizen-uploaded civic issue photos. Configure it in Hatchable Setup; the key stays server-side."
