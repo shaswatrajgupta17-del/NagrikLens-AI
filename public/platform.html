@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#155c43">
 <meta name="description" content="NagrikLens AI — civic issue reporting, municipal service operations and neighbourhood intelligence for Pune.">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://nagriklens-ai.hatchable.site/platform.html">
 <title>NagrikLens AI · Civic Platform</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/platform.css">
@@ -20,7 +20,7 @@
 <body>
 <div class="platform-shell">
  <aside class="sidebar" id="sidebar">
-  <a class="brand" href="/"><span class="brand-mark">N</span><span><b>NagrikLens</b><small>CIVIC INTELLIGENCE</small></span></a>
+  <a class="brand" href="/platform.html" aria-label="NagrikLens Civic Platform home"><span class="brand-mark">N</span><span><b>NagrikLens</b><small>CIVIC INTELLIGENCE</small></span></a>
   <div class="side-label">CITIZEN SERVICES</div>
   <nav class="nav-group" aria-label="Citizen services">
    <button class="nav-link active" data-view="overview"><span>◫</span> Overview</button>
@@ -46,7 +46,7 @@
   </nav>
   <div class="sidebar-bottom">
    <div class="status-line"><i></i><span>Platform services</span><b id="connectionState">Checking</b></div>
-   <a class="back-link" href="/">← Original NagrikLens overview</a>
+   <a class="back-link" href="/platform.html">← Civic platform home</a>
   </div>
  </aside>
  <main class="main-area">
@@ -215,7 +215,7 @@
     <div class="panel narrow-panel"><form id="contactForm"><label for="contactName">Name</label><input id="contactName" required maxlength="100"><label for="contactEmail">Email</label><input id="contactEmail" type="email" required maxlength="254"><label for="contactTopic">Topic</label><select id="contactTopic"><option>General feedback</option><option>Report an issue with the website</option><option>Pune ward and neighbourhood data</option><option>Hackathon / project collaboration</option><option>Privacy or data question</option></select><label for="contactMessage">Message</label><textarea id="contactMessage" rows="5" minlength="10" maxlength="3000" required></textarea><button class="btn btn-primary" type="submit">Send feedback →</button></form><div id="contactResult" class="result"></div></div>
    </section>
   </div>
-  <footer class="footer"><span>© 2026 NagrikLens AI · Civic intelligence and service operations</span><span><a href="/">Original overview</a> · <a href="/pune-ward-directory.csv" download>Ward directory</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map attribution</a></span></footer>
+  <footer class="footer"><span>© 2026 NagrikLens AI · Civic intelligence and service operations</span><span><a href="/platform.html">Civic platform home</a> · <a href="/pune-ward-directory.csv" download>Ward directory</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map attribution</a></span></footer>
  </main>
 </div>
 <div id="issueDialog" class="dialog-backdrop" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button class="dialog-close" id="closeDialog" aria-label="Close">×</button><div id="dialogContent"></div></div></div>
