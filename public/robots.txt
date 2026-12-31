@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nagriklens-ai.hatchable.site/sitemap.xml
