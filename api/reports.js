@@ -10,7 +10,7 @@ export default async function(req,res){
       return res.json({ok:true,reports:rows});
     }
     const body=req.body||{}, description=String(body.description||'').trim();
-    const wardId=Number(body.ward_id), neighbourhoodId=Number(body.neighbourhood_id);
+    const wardId=Number(body.ward_id), neighbourhoodId=Number(body.neighbourhood_id),channel=['Sahaaya app','WhatsApp','Helpline'].includes(String(body.channel))?String(body.channel):'Sahaaya app';
     const lat=Number(body.latitude),lng=Number(body.longitude);
     if(description.length<8)return res.status(400).json({ok:false,error:'Please describe the issue in at least 8 characters.'});
     if(!wardId||!neighbourhoodId||!Number.isFinite(lat)||!Number.isFinite(lng)||lat<-90||lat>90||lng<-180||lng>180)return res.status(400).json({ok:false,error:'Choose a ward, neighbourhood and valid map location.'});
@@ -33,7 +33,7 @@ export default async function(req,res){
     const {rows:existing}=await db.query('SELECT description,category,latitude,longitude,report_code FROM reports WHERE neighbourhood_id=$1 ORDER BY created_at DESC LIMIT 80',[neighbourhoodId]);
     const duplicate=existing.find(x=>x.category===category&&tokenSimilarity(x.description,description)>=0.55&&distanceKm(lat,lng,Number(x.latitude),Number(x.longitude))<=0.25);
     const code='NL-'+String(Date.now()).slice(-8);
-    const {rows}=await db.query('INSERT INTO reports (report_code,ward_id,neighbourhood_id,category,description,latitude,longitude,image_key,ai_image_category,ai_image_confidence,ai_image_note) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *',[code,wardId,neighbourhoodId,category,description,lat,lng,photoKey,photoAnalysis?.category||null,photoAnalysis?.confidence??null,photoAnalysis?.visible_evidence||null]);
+    const {rows}=await db.query('INSERT INTO reports (report_code,ward_id,neighbourhood_id,category,description,latitude,longitude,image_key,ai_image_category,ai_image_confidence,ai_image_note,channel) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING *',[code,wardId,neighbourhoodId,category,description,lat,lng,photoKey,photoAnalysis?.category||null,photoAnalysis?.confidence??null,photoAnalysis?.visible_evidence||null,channel]);
     return res.status(201).json({ok:true,report:rows[0],photo_analysis:photoAnalysis,photo_analysis_status:photoKey?(photoAnalysis?'completed':'unavailable'):'not_provided',possible_duplicate:duplicate?{report_code:duplicate.report_code}:null,message:duplicate?'Report saved. A similar nearby report was found and flagged for review.':'Your report has been saved.'});
   }catch(e){return res.status(500).json({ok:false,error:'Could not save the report.',detail:String(e.message||e)});}
 }
