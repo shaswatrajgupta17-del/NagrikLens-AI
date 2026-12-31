@@ -38,9 +38,9 @@ export default async function(req,res){
    db.query(
     `SELECT r.id,r.report_code,r.title,r.subcategory,r.category,r.description,r.latitude,r.longitude,r.address,r.landmark,r.status,r.priority,r.priority_reason,r.merged_into_report_id,r.duplicate_reason,r.channel,r.created_at,r.updated_at,
       w.name AS ward_name,w.code AS ward_code,n.name AS neighbourhood_name,
-      COALESCE((SELECT count(*)::int FROM issue_supports s WHERE s.report_id=r.id),0) AS support_count,
-      COALESCE((SELECT count(*)::int FROM issue_subscriptions f WHERE f.report_id=r.id),0) AS follower_count,
-      COALESCE((SELECT count(*)::int FROM issue_rereports x WHERE x.report_id=r.id),0) AS rereport_count,
+      COALESCE(r.support_count,0) AS support_count,
+      COALESCE(r.follower_count,0) AS follower_count,
+      COALESCE(r.rereport_count,0) AS rereport_count,
       (SELECT d.name FROM request_assignments a JOIN departments d ON d.id=a.department_id WHERE a.report_id=r.id AND a.active=TRUE AND d.active=TRUE AND d.verification_status='verified' ORDER BY a.created_at DESC LIMIT 1) AS department_name,
       ${distanceSelect}
      FROM reports r JOIN wards w ON w.id=r.ward_id JOIN neighbourhoods n ON n.id=r.neighbourhood_id

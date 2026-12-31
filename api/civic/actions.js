@@ -10,9 +10,9 @@ export default async function(req,res){
       const {rows}=await db.query(
         `SELECT r.id,r.report_code,r.title,r.category,r.subcategory,r.description,r.latitude,r.longitude,r.address,r.landmark,r.status,r.channel,r.created_at,r.updated_at,r.ai_image_category,r.ai_image_confidence,r.ai_image_note,
                 w.name AS ward_name,w.code AS ward_code,n.name AS neighbourhood_name,
-                COALESCE((SELECT count(*)::int FROM issue_supports s WHERE s.report_id=r.id),0) AS support_count,
-                COALESCE((SELECT count(*)::int FROM issue_subscriptions f WHERE f.report_id=r.id),0) AS follower_count,
-                COALESCE((SELECT count(*)::int FROM issue_rereports x WHERE x.report_id=r.id),0) AS rereport_count
+                COALESCE(r.support_count,0) AS support_count,
+                COALESCE(r.follower_count,0) AS follower_count,
+                COALESCE(r.rereport_count,0) AS rereport_count
            FROM reports r JOIN wards w ON w.id=r.ward_id JOIN neighbourhoods n ON n.id=r.neighbourhood_id
           WHERE r.id=$1 AND r.public_visible=TRUE`,[id]);
       if(!rows.length)return res.status(404).json({ok:false,error:'Issue not found.'});
