@@ -23,3 +23,7 @@ write = "own"
 read = "own"
 write = "own"
 
+[db.tables.mission_participants]
+read = "own"
+write = "own"
+
