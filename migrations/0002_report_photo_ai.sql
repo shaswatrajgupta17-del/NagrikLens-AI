@@ -1,0 +1,4 @@
+ALTER TABLE reports ADD COLUMN IF NOT EXISTS image_key TEXT;
+ALTER TABLE reports ADD COLUMN IF NOT EXISTS ai_image_category TEXT;
+ALTER TABLE reports ADD COLUMN IF NOT EXISTS ai_image_confidence NUMERIC(5,4);
+ALTER TABLE reports ADD COLUMN IF NOT EXISTS ai_image_note TEXT;
