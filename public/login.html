@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sign in · NagrikLens AI</title>
+<link rel="stylesheet" href="/theme.css">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px;background:#f4f7f5;color:#152a25;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.shell{width:min(100%,440px)}
+.brand{display:flex;align-items:center;gap:12px;margin:0 auto 20px;justify-content:center;font-weight:800;letter-spacing:-.03em;font-size:20px}
+.brand-mark{width:38px;height:38px;border-radius:13px;background:#176b52;color:#fff;display:grid;place-items:center;font-weight:900}
+.card{background:#fff;border:1px solid #e0e9e3;border-radius:22px;padding:32px;box-shadow:0 18px 60px rgba(19,58,42,.09)}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#29745a;font-weight:800}
+h1{font-size:28px;letter-spacing:-.04em;margin:9px 0 8px}
+.sub{color:#64756c;line-height:1.55;margin:0 0 24px;font-size:14px}
+label{display:block;font-weight:700;font-size:13px;margin:14px 0 7px}
+input{width:100%;height:48px;border:1px solid #cfdcd3;border-radius:11px;padding:0 13px;font:inherit;color:#152a25;background:#fbfdfb}
+input:focus{outline:3px solid rgba(30,126,91,.18);border-color:#2b8565}
+button{width:100%;height:48px;border:0;border-radius:11px;padding:0 14px;background:#176b52;color:#fff;font:inherit;font-weight:750;cursor:pointer;margin-top:12px}
+button:hover{background:#105740}
+button:disabled{opacity:.55;cursor:wait}
+button.alt{background:#edf4ef;color:#315b49}
+button.alt:hover{background:#e3eee7}
+.msg{min-height:22px;margin:16px 0 0;font-size:13px;color:#62736a;line-height:1.5}
+.msg.err{color:#a3362d}
+.privacy{margin:16px 8px 0;text-align:center;color:#78877f;font-size:12px;line-height:1.55}
+[hidden]{display:none!important}
+@media(max-width:480px){.card{padding:25px 21px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<main class="shell">
+ <div class="brand"><span class="brand-mark">N</span><span>NagrikLens AI</span></div>
+ <section class="card">
+  <div class="kicker">Your civic account</div>
+  <h1 id="title">Welcome back</h1>
+  <p class="sub" id="sub">Sign in with a secure one-time code sent to your email. No password needed.</p>
+  <form id="form" novalidate>
+   <div id="emailRow">
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="username webauthn" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+   </div>
+   <div id="codeRow" hidden>
+    <label for="code">6-digit sign-in code</label>
+    <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="Enter your code">
+   </div>
+   <button id="submit" type="submit">Continue with email</button>
+   <button id="back" class="alt" type="button" hidden>Use a different email</button>
+  </form>
+  <div id="passkey" hidden>
+   <button id="passkeyAdd" type="button">Add a passkey</button>
+   <button id="passkeySkip" class="alt" type="button">Not now</button>
+  </div>
+  <p class="msg" id="message" role="status" aria-live="polite"></p>
+ </section>
+ <p class="privacy">Your account is used to manage your reports, follow civic issues and receive updates. Public display of your identity is controlled separately in profile settings.</p>
+</main>
+<script>
+(function(){
+ 'use strict';
+ var A=window.hatchable&&window.hatchable.auth;
+ var $=function(id){return document.getElementById(id)};
+ var form=$('form'),email=$('email'),code=$('code'),submit=$('submit'),back=$('back'),msg=$('message'),passkey=$('passkey');
+ var step='email',hasPasskey=false;
+ var DECLINED='hatchable.passkey_offer_declined';
+ function say(t,error){msg.textContent=t||'';msg.className='msg'+(error?' err':'')}
+ function safeNext(){
+  var raw=new URLSearchParams(location.search).get('next')||'/platform.html#home';
+  if(raw.charAt(0)!=='/'||raw.charAt(1)==='/')return '/platform.html#home';
+  for(var i=0;i<raw.length;i++){var c=raw.charCodeAt(i);if(c<32||c===92||c===127)return '/platform.html#home'}
+  return raw;
+ }
+ function done(){location.replace(safeNext())}
+ function declined(){try{var t=Number(localStorage.getItem(DECLINED));return t>1e12&&Date.now()-t<30*86400000}catch(e){return false}}
+ function decline(){try{localStorage.setItem(DECLINED,String(Date.now()))}catch(e){}}
+ function finish(){
+  if(hasPasskey||declined()||!A.supportsPasskeys||!A.supportsPasskeys()||!A.registerPasskey){done();return}
+  step='passkey';form.hidden=true;$('title').textContent='You’re signed in';$('sub').textContent='Add a passkey to sign in next time with your fingerprint, face or device screen lock.';say('');passkey.hidden=false;$('passkeyAdd').focus();
+ }
+ if(!A){say('Sign-in is unavailable right now. Refresh the page and try again.',true);submit.disabled=true;return}
+ A.getSession().then(function(s){if(s&&s.user)done()}).catch(function(){});
+ if(A.attachPasskeyAutofill){try{A.attachPasskeyAutofill(email).then(function(r){if(r&&r.user)done()}).catch(function(){})}catch(e){}}
+ back.addEventListener('click',function(){step='email';$('codeRow').hidden=true;$('emailRow').hidden=false;back.hidden=true;submit.textContent='Continue with email';$('sub').textContent='Sign in with a secure one-time code sent to your email. No password needed.';say('');email.focus()});
+ $('passkeyAdd').addEventListener('click',function(){ $('passkeyAdd').disabled=true;$('passkeySkip').disabled=true;A.registerPasskey().then(function(r){if(!r)decline();done()}).catch(function(e){$('passkeyAdd').disabled=false;$('passkeySkip').disabled=false;say(e&&e.message||'Could not save the passkey. You can continue without one.',true)})});
+ $('passkeySkip').addEventListener('click',function(){decline();done()});
+ form.addEventListener('submit',function(e){
+  e.preventDefault();submit.disabled=true;
+  if(step==='email'){
+   var address=(email.value||'').trim();
+   if(!address){submit.disabled=false;say('Enter your email address.',true);return}
+   A.startLogin({email:address}).then(function(result){
+    hasPasskey=!!(result&&result.has_passkey);
+    if(hasPasskey&&A.supportsPasskeys&&A.supportsPasskeys()){
+     return A.signInWithPasskey({email:address}).then(function(v){if(v&&v.user){done();return null}return 'code'}).catch(function(){return 'code'});
+    }
+    return 'code';
+   }).then(function(next){
+    if(next!=='code')return;
+    step='code';$('emailRow').hidden=true;$('codeRow').hidden=false;back.hidden=false;submit.textContent='Verify and sign in';$('sub').textContent='Enter the one-time code sent to '+address+'.';say('Code sent. Check your inbox and spam folder.');code.focus();
+   }).catch(function(err){say(err&&err.message||'Could not send a sign-in code. Try again.',true)}).then(function(){submit.disabled=false});
+   return;
+  }
+  A.verifyCode({email:(email.value||'').trim(),code:(code.value||'').trim()}).then(function(result){if(result&&result.user)finish();else say('That code did not work. Try again.',true)}).catch(function(err){say(err&&err.message||'That code did not work. Try again.',true)}).then(function(){submit.disabled=false});
+ });
+ email.focus();
+})();
+</script>
+</body>
+</html>

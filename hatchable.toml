@@ -2,3 +2,12 @@
 required = true
 pin = "openai"
 description = "OpenAI key for AI vision analysis of citizen-uploaded civic issue photos. Configure it in Hatchable Setup; the key stays server-side."
+
+[auth]
+enabled = true
+providers = ["email"]
+
+[[cron]]
+path = "/api/civic/sla-scheduler"
+schedule = "0 * * * *"
+

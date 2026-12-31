@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#155c43">
+<meta name="description" content="NagrikLens AI — civic issue reporting, municipal service operations and neighbourhood intelligence for Pune.">
+<meta name="robots" content="noindex,nofollow">
+<title>NagrikLens AI · Civic Platform</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/platform.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js" crossorigin=""></script>
+<script defer src="/platform.js"></script>
+</head>
+<body>
+<div class="platform-shell">
+ <aside class="sidebar" id="sidebar">
+  <a class="brand" href="/"><span class="brand-mark">N</span><span><b>NagrikLens</b><small>CIVIC INTELLIGENCE</small></span></a>
+  <div class="side-label">CITIZEN SERVICES</div>
+  <nav class="nav-group" aria-label="Citizen services">
+   <button class="nav-link active" data-view="overview"><span>◫</span> Overview</button>
+   <button class="nav-link" data-view="report"><span>＋</span> Report an issue</button>
+   <button class="nav-link" data-view="explore"><span>⌕</span> Explore issues</button>
+   <button class="nav-link" data-view="citymap"><span>⌖</span> Live city map</button>
+   <button class="nav-link" data-view="my-requests"><span>▤</span> My complaints</button>
+   <button class="nav-link" data-view="ward"><span>⌂</span> My ward</button>
+   <button class="nav-link" data-view="analytics"><span>▥</span> Impact analytics</button>
+   <button class="nav-link" data-view="representatives"><span>♙</span> Accountability</button>
+   <button class="nav-link" data-view="missions"><span>✧</span> WardQuest</button>
+   <button class="nav-link" data-view="notifications"><span>♧</span> Notifications</button>
+   <button class="nav-link" data-view="settings"><span>⚙</span> My profile</button>
+   <button class="nav-link" data-view="contact"><span>✉</span> Help & feedback</button>
+  </nav>
+  <div class="side-label staff-label" hidden>STAFF WORKSPACE</div>
+  <nav class="nav-group staff-nav" hidden aria-label="Municipal staff">
+   <button class="nav-link" data-view="operations"><span>▦</span> 311 request inbox</button>
+   <button class="nav-link" data-view="work-orders"><span>⚒</span> Work orders</button>
+   <button class="nav-link" data-view="intelligence"><span>⌁</span> AI intelligence</button>
+   <button class="nav-link" data-view="sla"><span>◷</span> SLA & escalation</button>
+   <button class="nav-link" data-view="admin-setup"><span>⚙</span> Administration</button>
+  </nav>
+  <div class="sidebar-bottom">
+   <div class="status-line"><i></i><span>Platform services</span><b id="connectionState">Checking</b></div>
+   <a class="back-link" href="/">← Original NagrikLens overview</a>
+  </div>
+ </aside>
+ <main class="main-area">
+  <header class="topbar">
+   <div class="top-left"><button id="menuToggle" class="mobile-menu" aria-label="Open navigation">☰</button><div><div class="eyebrow" id="topEyebrow">PUNE · CIVIC SERVICES</div><h1 id="topTitle">Your city, more visible.</h1></div></div>
+   <div class="top-actions"><span class="city-chip">● Pune, Maharashtra</span><button id="themeToggle" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">◐</button><div class="account-area" id="accountArea"><a class="btn btn-primary" href="/login?next=%2Fplatform.html">Sign in</a></div></div>
+  </header>
+  <div id="globalNotice" class="notice" hidden></div>
+  <div class="content">
+   <section class="view active" id="view-overview">
+    <div class="hero">
+     <div class="hero-copy"><div class="eyebrow accent">EVERY NEIGHBOURHOOD MATTERS</div><h2>Make civic issues<br><em>harder to overlook.</em></h2><p>Report a local problem, follow progress and help ward teams see where attention is needed. AI recommendations remain subject to human review.</p><div class="hero-actions"><button class="btn btn-primary" data-go="report">＋ Report a problem</button><button class="btn btn-outline" data-go="explore">Explore public issues ↗</button></div><div class="hero-meta"><span>⌖ Location-aware reporting</span><span>✧ Evidence-led insights</span><span>✓ Human verification</span></div></div>
+     <div class="hero-visual"><div class="visual-grid"></div><div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div><div class="visual-pin pin-a">!</div><div class="visual-pin pin-b">⌖</div><div class="visual-card"><small>NEIGHBOURHOOD SIGNAL</small><b>One clearer picture</b><span>Citizen reports · field evidence · ward context</span></div><div class="visual-coord">18.5204° N · 73.8567° E</div></div>
+    </div>
+    <div id="dataProvenanceNotice" class="notice soft" hidden></div>
+    <div class="stat-grid" id="overviewStats"><article class="stat-card"><span>Public reports</span><b>—</b><small>Loading</small></article><article class="stat-card"><span>Open requests</span><b>—</b><small>Current records</small></article><article class="stat-card"><span>Inspection candidates</span><b>—</b><small>Evidence-backed leads</small></article><article class="stat-card"><span>Neighbourhoods</span><b>90</b><small>Pune reference directory</small></article></div>
+    <div class="two-col">
+     <article class="panel"><div class="panel-heading"><div><span class="eyebrow">PUBLIC ISSUE BOARD</span><h3>Recent neighbourhood reports</h3><p>Publicly visible requests from the NagrikLens database.</p></div><button class="btn btn-quiet" data-go="explore">View all ↗</button></div><div id="recentIssues" class="issue-stack"><div class="loading">Loading public requests…</div></div></article>
+     <article class="panel"><div class="panel-heading"><div><span class="eyebrow">CITY AT A GLANCE</span><h3>Explore Pune wards</h3><p>Administrative ward-office reference areas.</p></div><button class="btn btn-quiet" data-go="ward">Ward details ↗</button></div><div id="wardOverview" class="ward-mini-grid"><div class="loading">Loading wards…</div></div><div class="panel-foot">15 ward-office areas · 90 locality reference entries</div></article>
+    </div>
+    <div class="three-col">
+     <button class="feature-card" data-go="explore"><span class="feature-icon">⌕</span><b>Discover nearby issues</b><small>Search public requests by ward, category or status.</small></button>
+     <button class="feature-card" data-go="my-requests"><span class="feature-icon">▤</span><b>Track your complaints</b><small>See status history and important updates after sign-in.</small></button>
+     <button class="feature-card" data-go="missions"><span class="feature-icon">✧</span><b>Join WardQuest</b><small>Take part in voluntary, reviewed neighbourhood missions.</small></button>
+    </div>
+   </section>
+
+   <section class="view" id="view-report">
+    <div class="page-head"><div class="eyebrow accent">CITIZEN REPORTING</div><h2>Tell us what needs attention.</h2><p>Describe the issue, add evidence and confirm its location. Reports can be submitted without an account; sign in to track them under your profile.</p></div>
+    <div class="form-layout">
+     <form class="panel form-panel" id="reportForm">
+      <div class="form-step"><span>01</span><div><b>Describe the issue</b><small>Clear details help the right people understand the problem.</small></div></div>
+      <label for="issueTitle">Issue title</label><input id="issueTitle" maxlength="160" placeholder="e.g. Drain blocked near the park entrance">
+      <label for="issueDescription">What did you notice? <span class="required">*</span></label><textarea id="issueDescription" rows="4" minlength="8" maxlength="500" required placeholder="Describe the civic issue in 8–500 characters…"></textarea>
+      <div class="inline-ai"><button class="btn btn-outline" id="classifyBtn" type="button">✧ Suggest category with AI</button><span id="classifyOutput">Suggestion only · you choose the final category</span></div>
+      <div class="field-grid"><div><label for="issueCategory">Issue category</label><select id="issueCategory" required><option value="auto">Let NagrikLens suggest</option><option>Waste</option><option>Drainage</option><option>Road</option><option>Streetlight</option><option>Other</option></select></div><div><label for="issueSubcategory">Subcategory</label><select id="issueSubcategory"><option value="">Choose if known</option></select></div></div><label for="issueSeverity">How urgent does it seem?</label><select id="issueSeverity"><option value="1">Low · inconvenience</option><option value="2">Routine</option><option value="3" selected>Moderate</option><option value="4">High · needs timely attention</option><option value="5">Urgent · possible safety concern</option></select><p class="fine-print">This is the resident’s assessment, not an official risk score. Staff review the priority separately.</p>
+      <div class="field-grid"><div><label for="reportChannel">Received through</label><select id="reportChannel"><option>Sahaaya app</option><option>WhatsApp</option><option>Helpline</option></select><p class="fine-print">Channel is recorded as the source label only. WhatsApp and telephony connections are not active in this prototype.</p></div><div><label for="reportAnonymity">Public display</label><select id="reportAnonymity"><option value="false">Show report without my name</option><option value="true">Keep report anonymous</option></select></div></div>
+      <label for="issuePhoto">Photograph <span class="muted">· optional, recommended</span></label><input id="issuePhoto" type="file" accept="image/jpeg,image/png,image/webp"><div id="photoPreview" class="file-preview" hidden></div><label for="issueVideo">Short video evidence <span class="muted">· optional</span></label><input id="issueVideo" type="file" accept="video/mp4,video/webm"><div id="videoPreview" class="file-preview" hidden></div>
+      <div class="form-step"><span>02</span><div><b>Pin the location</b><small>Confirm the municipal ward and locality before submitting.</small></div></div>
+      <div class="field-grid"><div><label for="reportWard">Ward office</label><select id="reportWard" required><option value="">Choose ward</option></select></div><div><label for="reportNeighbourhood">Neighbourhood / locality</label><select id="reportNeighbourhood" required><option value="">Choose locality</option></select></div></div>
+      <div class="field-grid"><div><label for="reportAddress">Address or street</label><input id="reportAddress" maxlength="250" placeholder="Optional address"></div><div><label for="reportLandmark">Nearby landmark</label><input id="reportLandmark" maxlength="200" placeholder="Optional landmark"></div></div>
+      <div class="location-tools"><button class="btn btn-outline" id="useLocation" type="button">◎ Use my current location</button><span id="locationStatus">Choose a point on the map.</span></div>
+      <div id="reportMap" class="map report-map"></div><input type="hidden" id="reportLat"><input type="hidden" id="reportLng">
+      <div class="consent-row"><input type="checkbox" id="reportConsent" required><label for="reportConsent">I confirm this is a genuine civic concern and I have not included private or sensitive personal information. <span class="required">*</span></label></div>
+      <button class="btn btn-primary btn-wide" id="submitReport" type="submit">Submit civic report →</button><p class="fine-print">NagrikLens AI is a civic platform prototype, not an official PMC complaint portal. A report here is not automatically submitted to Pune Municipal Corporation.</p>
+      <div id="reportResult" class="result" role="status" aria-live="polite"></div>
+     </form>
+     <aside class="panel side-help"><span class="help-symbol">✧</span><h3>A helpful report is specific.</h3><div class="tip"><b>Describe what is wrong</b><span>Include the problem and its visible impact.</span></div><div class="tip"><b>Pin the exact place</b><span>Ward and locality are checked against the map reference.</span></div><div class="tip"><b>Share useful evidence</b><span>Do not photograph private documents or people unnecessarily.</span></div><div class="notice soft">AI suggestions are assistive only. A human must verify an issue before operational action.</div></aside>
+    </div>
+   </section>
+
+   <section class="view" id="view-explore">
+    <div class="page-head"><div class="eyebrow accent">PUBLIC ISSUE DISCOVERY</div><h2>Explore civic issues.</h2><p>Search publicly visible requests. Supporting a report is different from making a new complaint.</p></div>
+    <div class="panel filter-panel">
+     <div class="search-row"><input id="issueSearch" placeholder="Search issue, street or locality…"><button class="btn btn-primary" id="searchIssues">Search</button><select id="sortIssues"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="support">Most supported</option><option value="severity">Priority</option><option value="nearest">Nearest first</option></select></div>
+     <div class="filter-row"><select id="filterCategory"><option value="">All categories</option><option>Waste</option><option>Drainage</option><option>Road</option><option>Streetlight</option><option>Other</option></select><select id="filterStatus"><option value="">All statuses</option><option>received</option><option>under_review</option><option>acknowledged</option><option>assigned</option><option>in_progress</option><option>resolved</option><option>reopened</option></select><select id="filterWard"><option value="">All wards</option></select><select id="filterPriority"><option value="">All priorities</option><option>critical</option><option>high</option><option>medium</option><option>low</option></select><input id="filterFrom" type="date" aria-label="From date"><input id="filterTo" type="date" aria-label="To date"><button class="btn btn-outline" id="nearbySearch">◎ Near me</button><input id="searchRadius" type="number" min="1" max="100" value="10" aria-label="Search radius kilometres" style="max-width:110px"><button class="btn btn-quiet" id="clearFilters">Clear filters</button></div>
+    </div>
+    <div class="results-head"><span id="issueCount">Loading issues…</span><div class="view-toggle"><button class="active" data-explore-mode="list">☷ List</button><button data-explore-mode="map">⌖ Map</button></div></div>
+    <div id="exploreList" class="issue-grid"><div class="loading">Loading issue reports…</div></div>
+    <div id="exploreMap" class="map large-map" hidden></div>
+    <div class="pagination"><button class="btn btn-outline" id="prevIssues" disabled>← Previous</button><span id="pageInfo">Page 1</span><button class="btn btn-outline" id="nextIssues" disabled>Next →</button></div>
+   </section>
+
+   <section class="view" id="view-citymap">
+    <div class="page-head"><div class="eyebrow accent">GEOSPATIAL INTELLIGENCE</div><h2>Live city map.</h2><p>Explore reports, inspection leads and geographic coverage. Map layers reflect records available in this prototype database.</p></div>
+    <div class="panel map-toolbar"><div class="layer-switches"><label><input type="checkbox" id="layerReports" checked> Reports</label><label><input type="checkbox" id="layerCandidates" checked> Inspection leads</label><label><input type="checkbox" id="layerHotspots" checked> Hotspots</label><label><input type="checkbox" id="layerWards" checked> Ward boundaries</label><label><input type="checkbox" id="layerHeatmap"> Issue heatmap</label><label class="staff-layer" hidden><input type="checkbox" id="layerWorkOrders"> Work orders (staff)</label></div><button class="btn btn-outline" id="fitCity">Fit Pune wards</button></div>
+    <div class="notice soft">Operational map layers exclude observations explicitly marked as simulated demo data. Citizen reports are NagrikLens records and are not automatically synchronised with PMC.</div>
+    <div id="cityMap" class="map city-map"></div><div class="map-legend"><span><i class="legend-dot blue"></i> Citizen report</span><span><i class="legend-dot amber"></i> Inspection lead</span><span><i class="legend-dot green"></i> Spatial cluster</span></div>
+   </section>
+
+   <section class="view" id="view-my-requests">
+    <div class="page-head"><div class="eyebrow accent">YOUR REQUEST HISTORY</div><h2>My complaints.</h2><p>Sign in to see reports submitted while signed in, progress updates and reopening eligibility.</p></div>
+    <div id="myRequests" class="request-list"><div class="loading">Checking your account…</div></div>
+   </section>
+
+   <section class="view" id="view-ward">
+    <div class="page-head"><div class="eyebrow accent">WARD INTELLIGENCE</div><h2>Understand your ward.</h2><p>Choose a Pune ward-office area to view available request totals and locality reference information.</p></div>
+    <div class="panel"><div class="field-grid"><div><label for="wardPicker">Select ward office</label><select id="wardPicker"><option value="">Choose ward</option></select></div><div><label>Reference directory</label><a class="btn btn-outline" href="/pune-ward-directory.csv" download>Download ward directory ↓</a></div></div><div id="wardDetails" class="ward-details"><div class="loading">Loading ward data…</div></div></div>
+   </section>
+
+   <section class="view" id="view-analytics">
+    <div class="page-head"><div class="eyebrow accent">PUBLIC TRANSPARENCY</div><h2>Impact and civic performance.</h2><p>Explore aggregated NagrikLens issue records by ward, category and time. Figures are not official PMC statistics.</p></div>
+    <div class="panel filter-panel"><div class="filter-row"><label>From date <input id="analyticsFrom" type="date"></label><label>To date <input id="analyticsTo" type="date"></label><button class="btn btn-primary" id="refreshAnalytics">Apply period</button><button class="btn btn-outline" id="exportAnalytics">Export summary CSV</button></div></div>
+    <div class="stat-grid" id="analyticsStats"><div class="stat-card"><span>Loading</span><b>—</b></div></div>
+    <div class="two-col"><article class="panel"><h3>Issue categories</h3><div id="categoryBars" class="bar-list"></div></article><article class="panel"><h3>Request status</h3><div id="statusBars" class="bar-list"></div></article></div>
+    <article class="panel"><div class="panel-heading"><div><h3>Monthly request trends</h3><p>Requests received and requests marked resolved in the selected period.</p></div></div><div id="monthlyBars" class="monthly-bars"></div></article>
+    <article class="panel"><div class="panel-heading"><div><h3>Ward comparison</h3><p>Compare volume and status counts. A low report count is not proof of fewer civic problems.</p></div></div><div class="table-wrap"><table><thead><tr><th>Ward</th><th>Reports</th><th>Open</th><th>Resolved</th></tr></thead><tbody id="wardAnalytics"></tbody></table></div></article>
+    <div class="two-col"><article class="panel"><h3>Response and resolution</h3><div id="serviceMetrics" class="metric-list"></div></article><article class="panel"><h3>Community participation</h3><div id="communityMetrics" class="metric-list"></div></article></div>
+    <div class="notice soft" id="analyticsDataNote"></div>
+   </section>
+   <section class="view" id="view-representatives">
+    <div class="page-head"><div class="eyebrow accent">PUBLIC ACCOUNTABILITY</div><h2>Verified public contacts.</h2><p>Only profiles entered by an authorised administrator with a source and verification date are displayed.</p></div>
+    <div id="representativeList" class="issue-grid"><div class="loading">Loading verified profiles…</div></div>
+    <div class="notice soft">No public official or representative should be assumed to be responsible for a request unless a verified jurisdiction record has been provided.</div>
+   </section>
+
+   <section class="view" id="view-missions">
+    <div class="page-head"><div class="eyebrow accent">COMMUNITY PARTICIPATION</div><h2>WardQuest.</h2><p>Take part in voluntary, evidence-led neighbourhood missions. Submissions are reviewed before rewards are issued.</p></div>
+    <div class="mission-banner"><div><span class="eyebrow">SMALL ACTIONS · CLEARER PICTURE</span><h3>Make every field check count.</h3><p>Accept a mission, visit safely and submit what you found for review.</p></div><div class="mission-star">✧</div></div>
+    <div class="stat-grid compact-stats" id="missionStats"><article class="stat-card"><span>Your points</span><b>—</b><small>Sign in for rewards</small></article><article class="stat-card"><span>Your badges</span><b>—</b><small>Verified achievements</small></article><article class="stat-card"><span>Available missions</span><b>—</b><small>Current tasks</small></article></div>
+    <div id="missionList" class="issue-grid"><div class="loading">Loading available missions…</div></div>
+   </section>
+
+   <section class="view" id="view-operations">
+    <div class="page-head"><div class="eyebrow accent">MUNICIPAL 311 OPERATIONS</div><h2>Request management inbox.</h2><p>Centralised work queue for authorised ward and department staff. Records are filtered to your assigned operational scope.</p></div>
+    <div id="staffGate" class="notice soft" hidden></div>
+    <div id="operationsContent" hidden>
+     <div class="stat-grid" id="opsStats"></div>
+     <div class="panel intake-panel"><div class="panel-heading"><div><span class="eyebrow">MANUAL CALL-CENTRE INTAKE</span><h3>Log a helpline request</h3><p>For complaints received by phone. This is staff-entered intake, not an active telephone integration.</p></div></div><form id="helplineForm"><div class="field-grid"><div><label for="helplineTitle">Issue title</label><input id="helplineTitle" maxlength="160" required></div><div><label for="helplineCategory">Category</label><select id="helplineCategory"><option>Waste</option><option>Drainage</option><option>Road</option><option>Streetlight</option><option>Other</option></select></div></div><label for="helplineDescription">Description</label><textarea id="helplineDescription" minlength="8" maxlength="500" rows="2" required></textarea><div class="field-grid"><div><label for="helplineWard">Ward</label><select id="helplineWard" required><option value="">Choose ward</option></select></div><div><label for="helplineArea">Neighbourhood</label><select id="helplineArea" required><option value="">Choose locality</option></select></div></div><div class="field-grid"><div><label for="helplineLat">Latitude</label><input id="helplineLat" type="number" step="any" min="-90" max="90" required></div><div><label for="helplineLng">Longitude</label><input id="helplineLng" type="number" step="any" min="-180" max="180" required></div></div><div class="field-grid"><div><label for="callerName">Caller name (optional)</label><input id="callerName" maxlength="100"></div><div><label for="callerPhone">Caller phone (optional)</label><input id="callerPhone" maxlength="30"></div></div><label class="check-label"><input type="checkbox" id="callerConsent"> Caller explicitly consented to NagrikLens storing contact details for follow-up</label><label for="operatorNote">Private operator note</label><textarea id="operatorNote" rows="2" maxlength="500"></textarea><button class="btn btn-primary" type="submit">Create helpline request</button><div id="helplineResult" class="result"></div></form></div>
+     <div class="panel filter-panel"><div class="search-row"><button class="btn btn-outline" id="exportOps">Export permitted queue CSV</button></div><div class="search-row"><input id="opsSearch" placeholder="Search report ID, title or category…"><select id="opsStatus"><option value="">All statuses</option><option>received</option><option>under_review</option><option>acknowledged</option><option>assigned</option><option>in_progress</option><option>resolved</option><option>reopened</option></select><select id="opsPriority"><option value="">All priorities</option><option>critical</option><option>high</option><option>medium</option><option>low</option></select><button class="btn btn-primary" id="refreshOps">Refresh</button></div></div>
+     <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Request</th><th>Ward</th><th>Status</th><th>Priority</th><th>Department / assignee</th><th>Submitted</th><th>Action</th></tr></thead><tbody id="opsRows"><tr><td colspan="7">Loading…</td></tr></tbody></table></div></div>
+     <div id="opsDetail" class="panel detail-panel" hidden></div>
+    </div>
+   </section>
+
+   <section class="view" id="view-work-orders">
+    <div class="page-head"><div class="eyebrow accent">FIELD OPERATIONS</div><h2>Work orders.</h2><p>Track actionable maintenance work linked to a citizen request. A request and a work order remain separate records.</p></div>
+    <div id="workGate" class="notice soft" hidden></div>
+    <div id="workContent" hidden><div class="panel"><div class="panel-heading"><div><h3>Current work orders</h3><p>Evidence, ownership and progress are recorded in the audit history.</p></div><div><button class="btn btn-outline" id="exportWork">Export CSV</button> <button class="btn btn-outline" id="refreshWork">Refresh</button></div></div><div id="workOrderList" class="issue-stack"><div class="loading">Loading work orders…</div></div></div></div>
+   </section>
+
+   <section class="view" id="view-intelligence">
+    <div class="page-head"><div class="eyebrow accent">AI-ASSISTED CIVIC INTELLIGENCE</div><h2>Explain the evidence.</h2><p>Use permission-scoped aggregate data to ask operational questions. This assistant does not expose individual resident information or execute actions.</p></div>
+    <div id="aiGate" class="notice soft" hidden></div>
+    <div id="aiContent" hidden>
+     <div id="analysisProvenance" class="notice soft"></div>
+     <div class="two-col"><article class="panel"><span class="eyebrow">OPERATIONS ASSISTANT</span><h3>Ask NagrikLens.</h3><div class="assistant-examples"><button data-question="Which civic categories have the most requests in my permitted area?">Most common issue types</button><button data-question="How many requests are overdue against configured SLA targets?">Overdue requests</button><button data-question="Summarise the unresolved issue workload in my permitted area.">Unresolved workload</button></div><form id="assistantForm"><label for="assistantQuestion">Your question</label><textarea id="assistantQuestion" rows="3" maxlength="2000" placeholder="Ask about requests in your permitted operational scope…" required></textarea><button class="btn btn-primary" type="submit">Ask assistant →</button></form><div id="assistantAnswer" class="assistant-answer" aria-live="polite"></div></article><article class="panel"><span class="eyebrow">ANALYSIS WORKBENCH</span><h3>Evidence and coverage.</h3><div id="analysisSummary" class="metric-list"><div class="loading">Loading analysis…</div></div></article></div>
+     <div class="panel"><div class="panel-heading"><div><h3>Duplicate review groups</h3><p>Matching is a review lead; similar citizen reports should retain their individual history.</p></div></div><div id="duplicateGroups" class="issue-stack"></div></div>
+     <div class="panel"><div class="panel-heading"><div><h3>Spatial hotspots</h3><p>Clusters indicate concentration of signals, not a confirmed emergency.</p></div></div><div id="hotspotList" class="issue-stack"></div></div>
+    </div>
+   </section>
+
+   <section class="view" id="view-sla">
+    <div class="page-head"><div class="eyebrow accent">SERVICE TARGETS</div><h2>SLA & escalation.</h2><p>Targets are configurable project values, not asserted PMC service standards.</p></div>
+    <div id="slaGate" class="notice soft" hidden></div><div id="slaContent" hidden><div class="panel"><div class="panel-heading"><div><h3>Configured service targets</h3><p>Only policies explicitly activated by the administrator are used.</p></div><button class="btn btn-outline" id="scanSla">Run overdue scan</button></div><div id="slaPolicies" class="issue-stack"></div><div id="slaRows" class="issue-stack"></div></div></div>
+   </section>
+
+   <section class="view" id="view-notifications">
+    <div class="page-head"><div class="eyebrow accent">UPDATES</div><h2>Notifications.</h2><p>Important request changes and WardQuest activity.</p></div>
+    <div class="panel"><div class="panel-heading"><div><h3>Your notification centre</h3><p>Email updates are optional and must be enabled in profile settings.</p></div><button class="btn btn-outline" id="markAllRead">Mark all read</button></div><div id="notificationList" class="issue-stack"></div></div>
+   </section>
+
+   <section class="view" id="view-admin-setup">
+    <div class="page-head"><div class="eyebrow accent">PLATFORM CONFIGURATION</div><h2>Administration.</h2><p>Configure municipal departments, staff roles, assignment rules, categories, service targets, verified public contacts and integration states. Only authorised municipal administrators can change these settings.</p></div>
+    <div id="adminGate" class="notice soft" hidden></div><div id="adminContent" hidden>
+     <div class="two-col"><form class="panel" id="departmentForm"><h3>Create department</h3><label for="deptCode">Department code</label><input id="deptCode" required maxlength="30" placeholder="DRAINAGE"><label for="deptName">Department name</label><input id="deptName" required maxlength="120"><label for="deptDescription">Description</label><textarea id="deptDescription" rows="2"></textarea><label for="deptHead">Department head app user ID (optional)</label><input id="deptHead"><label for="deptContact">Public department contact (optional)</label><input id="deptContact"><label for="deptAddress">Office address (optional)</label><input id="deptAddress"><label for="deptWards">Assigned ward IDs (comma separated)</label><input id="deptWards" placeholder="e.g. 1,2,3"><label for="deptCategories">Assigned categories (comma separated)</label><input id="deptCategories" placeholder="Waste,Drainage"><button class="btn btn-primary">Add department</button></form>
+      <form class="panel" id="staffRoleForm"><h3>Assign staff role</h3><label for="staffUserId">Existing app user ID</label><input id="staffUserId" required><label for="staffRole">Role</label><select id="staffRole"><option>department_head</option><option>ward_officer</option><option>supervisor</option><option>field_worker</option><option>support_staff</option></select><label for="staffDept">Department</label><select id="staffDept"><option value="">None</option></select><label for="staffWard">Ward ID (optional)</label><select id="staffWard"><option value="">None</option></select><label for="staffDisplayName">Staff display name</label><input id="staffDisplayName"><label for="staffDesignation">Designation</label><input id="staffDesignation"><label for="staffWorkPhone">Work phone (private)</label><input id="staffWorkPhone"><label for="staffAvailability">Availability</label><select id="staffAvailability"><option>available</option><option>busy</option><option>unavailable</option></select><button class="btn btn-primary">Assign role</button></form></div>
+      <div class="two-col"><form class="panel" id="assignmentRuleForm"><h3>Automatic assignment rule</h3><label for="ruleName">Rule name</label><input id="ruleName" required><label for="ruleCategory">Category</label><select id="ruleCategory"><option value="">Any category</option><option>Waste</option><option>Drainage</option><option>Road</option><option>Streetlight</option></select><label for="ruleSubcategory">Subcategory (optional)</label><input id="ruleSubcategory"><div class="field-grid"><div><label for="ruleSeverityMin">Minimum severity (1–5)</label><input id="ruleSeverityMin" type="number" min="1" max="5"></div><div><label for="ruleSeverityMax">Maximum severity (1–5)</label><input id="ruleSeverityMax" type="number" min="1" max="5"></div></div><label for="ruleDay">Day of week (0 Sunday – 6 Saturday)</label><input id="ruleDay" type="number" min="0" max="6" placeholder="Any day"><div class="field-grid"><div><label for="ruleStartTime">Start time</label><input id="ruleStartTime" type="time"></div><div><label for="ruleEndTime">End time</label><input id="ruleEndTime" type="time"></div></div><label for="ruleAssignee">Specific field-worker user ID (optional)</label><input id="ruleAssignee"><label for="ruleWard">Ward</label><select id="ruleWard"><option value="">Any ward</option></select><label for="ruleDept">Department</label><select id="ruleDept" required></select><label for="rulePriority">Rule order (lower first)</label><input id="rulePriority" type="number" value="100"><label class="check-label"><input id="ruleEnabled" type="checkbox"> Enable this rule</label><button class="btn btn-primary">Save routing rule</button></form>
+      <form class="panel" id="slaPolicyForm"><h3>Service target policy</h3><label for="slaName">Policy name</label><input id="slaName" required><label for="slaCategory">Category</label><select id="slaCategory"><option value="">All categories</option><option>Waste</option><option>Drainage</option><option>Road</option><option>Streetlight</option></select><label for="slaAck">Acknowledgement target (minutes)</label><input id="slaAck" type="number" min="1" required><label for="slaResolution">Resolution target (minutes)</label><input id="slaResolution" type="number" min="1" required><label class="check-label"><input id="slaActive" type="checkbox"> Activate after approval</label><button class="btn btn-primary">Save SLA policy</button></form><form class="panel" id="escalationRuleForm"><h3>Escalation rule</h3><label for="escalationName">Rule name</label><input id="escalationName" required maxlength="120" placeholder="First supervisor review"><label for="escalationCategory">Category</label><select id="escalationCategory"><option value="">All categories</option><option>Waste</option><option>Drainage</option><option>Road</option><option>Streetlight</option></select><label for="escalationPriority">Priority</label><select id="escalationPriority"><option value="">Any priority</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select><div class="field-grid"><div><label for="escalationAfter">Trigger after (minutes)</label><input id="escalationAfter" type="number" min="1" value="60" required></div><div><label for="escalationLevel">Escalation level</label><input id="escalationLevel" type="number" min="1" max="10" value="1" required></div></div><label for="escalationRole">Notify role</label><select id="escalationRole"><option value="supervisor">Supervisor</option><option value="ward_officer">Ward officer</option><option value="department_head">Department head</option><option value="municipal_admin">Municipal administrator</option><option value="support_staff">Support staff</option></select><label class="check-label"><input id="escalationNotify" type="checkbox"> Notify the resident about this escalation</label><label class="check-label"><input id="escalationEnabled" type="checkbox"> Enable this rule</label><button class="btn btn-primary">Save escalation rule</button></form></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Existing configuration</h3><p>Administratively configured values only; sample officials and municipal connections are not invented.</p></div><button class="btn btn-outline" id="refreshAdmin">Refresh</button></div><div id="adminSummary" class="issue-stack"></div></div>
+      <div class="two-col"><form class="panel" id="representativeForm"><h3>Add a verified public contact</h3><label for="repName">Name</label><input id="repName" required><label for="repDesignation">Designation</label><input id="repDesignation" required><label for="repJurisdiction">Jurisdiction</label><input id="repJurisdiction" required><label for="repWard">Ward (optional)</label><select id="repWard"><option value="">Not specified</option></select><label for="repSource">Source URL (HTTPS)</label><input id="repSource" type="url" required><label for="repAddress">Office address (optional)</label><input id="repAddress"><label for="repWebsite">Official website (optional)</label><input id="repWebsite" type="url"><label for="repPhone">Public phone (optional)</label><input id="repPhone"><label for="repEmail">Public email (optional)</label><input id="repEmail" type="email"><label class="check-label"><input type="checkbox" id="repVerified"> I have verified this information against the official source</label><button class="btn btn-primary">Save public contact</button></form><form class="panel" id="categoryForm"><h3>Add issue category</h3><label for="categoryName">Category</label><input id="categoryName" required><label for="categorySub">Subcategory</label><input id="categorySub"><label for="categoryDescription">Description</label><textarea id="categoryDescription" rows="2"></textarea><button class="btn btn-primary">Save category</button></form></div><div class="panel"><h3>Public comment moderation queue</h3><div id="pendingComments" class="issue-stack"></div></div>
+      <div class="panel"><h3>External integrations</h3><div id="integrationSummary" class="issue-stack"></div><p class="fine-print">Provider secrets must be configured in Hatchable Setup. This page stores only non-secret labels and status; it cannot mark a provider connected without an actual end-to-end test.</p></div>
+     </div>
+   </section>
+   <section class="view" id="view-settings">
+    <div class="page-head"><div class="eyebrow accent">ACCOUNT & PREFERENCES</div><h2>Your profile.</h2><p>Manage your public display name, language and optional email notifications.</p></div>
+    <div class="panel narrow-panel"><form id="profileForm"><label for="profileName">Display name</label><input id="profileName" minlength="2" maxlength="100" required><label for="profileCity">City</label><input id="profileCity" value="Pune" maxlength="100"><label for="profileLanguage">Preferred language</label><select id="profileLanguage"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select><label class="check-label"><input id="profilePublicName" type="checkbox"> Show my display name publicly on comments</label><label class="check-label"><input id="profileEmail" type="checkbox"> Email me important request updates</label><button class="btn btn-primary" type="submit">Save preferences</button></form><div id="profileResult" class="result"></div></div>
+   </section>
+
+   <section class="view" id="view-contact">
+    <div class="page-head"><div class="eyebrow accent">HELP & FEEDBACK</div><h2>Contact NagrikLens.</h2><p>Share product feedback or report a problem with this prototype.</p></div>
+    <div class="panel narrow-panel"><form id="contactForm"><label for="contactName">Name</label><input id="contactName" required maxlength="100"><label for="contactEmail">Email</label><input id="contactEmail" type="email" required maxlength="254"><label for="contactTopic">Topic</label><select id="contactTopic"><option>General feedback</option><option>Report an issue with the website</option><option>Pune ward and neighbourhood data</option><option>Hackathon / project collaboration</option><option>Privacy or data question</option></select><label for="contactMessage">Message</label><textarea id="contactMessage" rows="5" minlength="10" maxlength="3000" required></textarea><button class="btn btn-primary" type="submit">Send feedback →</button></form><div id="contactResult" class="result"></div></div>
+   </section>
+  </div>
+  <footer class="footer"><span>© 2026 NagrikLens AI · Civic intelligence and service operations</span><span><a href="/">Original overview</a> · <a href="/pune-ward-directory.csv" download>Ward directory</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map attribution</a></span></footer>
+ </main>
+</div>
+<div id="issueDialog" class="dialog-backdrop" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button class="dialog-close" id="closeDialog" aria-label="Close">×</button><div id="dialogContent"></div></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body></html>

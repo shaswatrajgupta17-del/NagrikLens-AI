@@ -64,7 +64,7 @@ CREATE TABLE missions (
   assigned_to TEXT NOT NULL DEFAULT 'Field team',
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-CREATE TABLE verifications (
+CREATE TABLE mission_verifications (
   id BIGSERIAL PRIMARY KEY,
   mission_id BIGINT NOT NULL REFERENCES missions(id),
   outcome TEXT NOT NULL,
