@@ -1,0 +1,3 @@
+[ai]
+required = true
+description = "AI vision analysis of citizen-uploaded civic issue photos for issue category suggestions."
