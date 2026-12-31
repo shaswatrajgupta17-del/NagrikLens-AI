@@ -15,3 +15,11 @@ schedule = "0 * * * *"
 read = "own"
 write = "own"
 
+[db.tables.app_profiles]
+read = "own"
+write = "own"
+
+[db.tables.resolution_feedback]
+read = "own"
+write = "own"
+
