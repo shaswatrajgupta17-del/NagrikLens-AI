@@ -11,3 +11,7 @@ providers = ["email"]
 path = "/api/civic/sla-scheduler"
 schedule = "0 * * * *"
 
+[db.tables.community_challenge_participants]
+read = "own"
+write = "own"
+

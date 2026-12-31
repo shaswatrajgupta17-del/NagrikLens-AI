@@ -1,7 +1,7 @@
 # NagrikLens AI
 
 **Live application:** https://nagriklens-ai.hatchable.site  
-**Hatchable release:** v31 · 31 December 2026
+**Hatchable release:** v32 · 31 December 2026
 
 NagrikLens AI is an independent Pune-focused civic-intelligence prototype. It helps residents record local issues, gives municipal teams a permission-scoped workflow to manage requests, and surfaces evidence-backed locations that may deserve field inspection.
 
@@ -14,6 +14,7 @@ It is **not affiliated with or endorsed by Pune Municipal Corporation or any gov
 - Issue support, follow, and still-happening re-report actions.
 - Ward overview, public analytics, verified representative directory, notifications, and profile preferences.
 - WardQuest community missions with field evidence, human review, points, and badges.
+- City-wide or ward-specific community challenges with time windows, approved field-check targets, and one-time bonus-point rewards.
 
 ## Municipal operations workspace
 - Role-scoped 311 intake and complaint inbox.
