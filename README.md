@@ -8,11 +8,26 @@ A civic-intelligence prototype for surfacing overlooked urban sanitation and inf
 
 - Citizen issue reporting for waste, drainage, roads and streetlights.
 - Map-based exploration of ward and neighbourhood reports.
-- Explainable candidate prioritisation using report evidence, spatial proximity and coverage-aware ranking.
-- WardQuest inspection missions and human verification outcomes.
+- Explainable candidate prioritisation using independent evidence, severity, spatial proximity and neighbourhood reporting coverage.
+- TF-IDF + Logistic Regression issue-category suggestions, with synthetic training data and mandatory human approval.
+- Duplicate complaint grouping, similarity review and a reviewed-group workflow.
+- Spatial hotspot clustering across citizen reports and field observations.
+- WardQuest missions: Blind Spot Inspection, Duplicate Detective and Sanitation Scout; start, confirm, not-found and revisit outcomes.
+- Field rewards, low-reporting-access bonus points, badges and resolution-confirmation bonus points.
+- Reports-only versus NagrikLens evaluation using a shared top-five inspection budget, Recall@K, Precision@K and neighbourhood coverage-gap metrics.
+- Scenario JSON export with contact details and free-text descriptions excluded; admin-only scenario import.
 - Impact and coverage insights, including a clearly labelled simulated evaluation.
 - Optional photo upload and AI-assisted image category suggestions (requires an OpenAI key configured in the Hatchable project).
 - Contact and feedback form, plus light/dark theme.
+
+## New Round 2 API routes
+
+- `GET /api/analysis` — rankings, duplicate groups, spatial clusters and evaluation bundle.
+- `POST /api/classify` — category suggestion; the user must approve it.
+- `POST /api/duplicate-review` — mark a duplicate group reviewed.
+- `POST /api/resolve` — record resolution evidence and award the resolution bonus.
+- `GET /api/scenario-export` — export non-contact, non-free-text scenario records.
+- `POST /api/scenario-import` — admin-only import of validated, non-identifiable records.
 
 ## Architecture
 
