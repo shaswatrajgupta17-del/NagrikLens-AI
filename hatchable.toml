@@ -27,3 +27,17 @@ write = "own"
 read = "own"
 write = "own"
 
+# Public issue pages expose aggregate counts, never individual engagement rows.
+# Keep aggregate reads available while binding inserts/updates to the signed-in resident.
+[db.tables.issue_supports]
+read = "public"
+write = "own"
+
+[db.tables.issue_subscriptions]
+read = "public"
+write = "own"
+
+[db.tables.issue_rereports]
+read = "public"
+write = "own"
+
